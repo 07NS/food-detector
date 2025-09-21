@@ -10,25 +10,26 @@
     <style>
         /* CSS Variables for theme */
         :root {
-            --bg-color: #f8f9fa;
+            /* Light Theme from your first code block */
+            --bg-color: #e3f2fd;
             --container-bg-color: #ffffff;
-            --text-color: #343a40;
-            --heading-color: #212529;
-            --label-bg-color: #e9ecef;
-            --label-text-color: #495057;
-            --border-color: #dee2e6;
-            --shadow-color: rgba(0, 0, 0, 0.08);
-            --primary-color: #007bff;
-            --primary-hover-color: #0056b3;
-            --stop-color: #dc3545;
-            --stop-hover-color: #bd2130;
-            --capture-color: #28a745;
-            --capture-hover-color: #1e7e34;
-            --theme-toggle-color: #6c757d;
-            --theme-toggle-hover-color: #5a6268;
+            --text-color: #2c3e50;
+            --heading-color: #1a237e;
+            --label-bg-color: #e1f5fe;
+            --label-text-color: #1a237e;
+            --border-color: #bbdefb;
+            --shadow-color: rgba(0, 0, 0, 0.12);
+            --primary-color: #42a5f5;
+            --primary-hover-color: #1e88e5;
+            --stop-color: #ef5350;
+            --stop-hover-color: #d32f2f;
+            --capture-color: #66bb6a;
+            --capture-hover-color: #43a047;
+            --theme-toggle-bg: #424242;
+            --theme-toggle-hover-bg: #212121;
         }
         
-        /* Dark mode variables */
+        /* Dark mode variables from your second code block */
         body.dark-theme {
             --bg-color: #121212;
             --container-bg-color: #1e1e1e;
@@ -44,13 +45,13 @@
             --stop-hover-color: #722d35;
             --capture-color: #2f7a40;
             --capture-hover-color: #225c30;
-            --theme-toggle-color: #e0e0e0;
-            --theme-toggle-hover-color: #bbbbbb;
+            --theme-toggle-bg: #e0e0e0;
+            --theme-toggle-hover-bg: #bbbbbb;
         }
 
         /* General body styling */
         body {
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
             background-color: var(--bg-color);
             display: flex;
             justify-content: center;
@@ -58,19 +59,19 @@
             min-height: 100vh;
             margin: 0;
             color: var(--text-color);
-            transition: background-color 0.3s ease;
+            transition: background-color 0.4s ease;
         }
 
         /* Main container for the app */
         .container {
             background-color: var(--container-bg-color);
             border-radius: 12px;
-            box-shadow: 0 8px 30px var(--shadow-color);
+            box-shadow: 0 10px 30px var(--shadow-color);
             padding: 40px;
             text-align: center;
             max-width: 450px;
             width: 100%;
-            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+            transition: background-color 0.4s ease, box-shadow 0.4s ease;
         }
 
         /* Heading */
@@ -79,7 +80,7 @@
             font-size: 2em;
             margin-bottom: 30px;
             font-weight: 600;
-            transition: color 0.3s ease;
+            transition: color 0.4s ease;
         }
 
         /* Button group */
@@ -98,13 +99,13 @@
             padding: 12px 25px;
             font-size: 1em;
             cursor: pointer;
+            color: white;
             transition: background-color 0.3s ease, transform 0.2s ease;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 10px var(--shadow-color);
         }
         
         button#start-detection {
             background-color: var(--primary-color);
-            color: white;
         }
         button#start-detection:hover {
             background-color: var(--primary-hover-color);
@@ -113,7 +114,6 @@
         
         button.stop {
             background-color: var(--stop-color);
-            color: white;
         }
         button.stop:hover {
             background-color: var(--stop-hover-color);
@@ -122,7 +122,6 @@
 
         button.capture {
             background-color: var(--capture-color);
-            color: white;
         }
         button.capture:hover {
             background-color: var(--capture-hover-color);
@@ -130,7 +129,7 @@
         }
 
         #theme-toggle {
-            background-color: var(--theme-toggle-color);
+            background-color: var(--theme-toggle-bg);
             color: white;
             font-size: 1.2em;
             width: 48px;
@@ -143,11 +142,11 @@
             position: absolute;
             top: 20px;
             right: 20px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 10px var(--shadow-color);
             transition: background-color 0.3s ease;
         }
         #theme-toggle:hover {
-            background-color: var(--theme-toggle-hover-color);
+            background-color: var(--theme-toggle-hover-bg);
         }
 
         /* Webcam and captured image containers */
@@ -157,7 +156,7 @@
             border-radius: 12px;
             overflow: hidden;
             position: relative;
-            transition: border-color 0.3s ease;
+            transition: border-color 0.4s ease;
         }
 
         /* Prediction label on live feed */
@@ -172,7 +171,7 @@
             background-color: var(--label-bg-color);
             border-radius: 8px;
             color: var(--label-text-color);
-            transition: background-color 0.3s ease, color 0.3s ease;
+            transition: background-color 0.4s ease, color 0.4s ease;
         }
     </style>
 </head>
